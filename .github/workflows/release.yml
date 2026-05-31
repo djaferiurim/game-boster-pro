@@ -1,0 +1,45 @@
+name: Build & Release
+
+# Builds the Windows installer and publishes it to GitHub Releases whenever
+# you push a version tag like v1.0.1. electron-updater clients will then see
+# the new version.
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Generate app icon
+        run: npm run icon
+
+      # Builds and publishes to GitHub Releases. GH_TOKEN is provided
+      # automatically by Actions; no manual secret needed for public repos.
+      - name: Build & publish
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # To enable code signing, add CSC_LINK (base64 .pfx) and
+          # CSC_KEY_PASSWORD as repository secrets, then uncomment below:
+          # CSC_LINK: ${{ secrets.CSC_LINK }}
+          # CSC_KEY_PASSWORD: ${{ secrets.CSC_KEY_PASSWORD }}
+        run: npx electron-builder --win nsis --publish always

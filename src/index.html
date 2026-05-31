@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Game Booster</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="logo">⚡</span>
+        <span class="brand-name">Game Booster</span>
+      </div>
+      <nav>
+        <button class="nav-btn active" data-tab="dashboard">Dashboard</button>
+        <button class="nav-btn" data-tab="monitor">Monitor</button>
+        <button class="nav-btn" data-tab="optimize">Optimize</button>
+        <button class="nav-btn" data-tab="drivers">Drivers</button>
+        <button class="nav-btn" data-tab="games">Games</button>
+        <button class="nav-btn" data-tab="settings">Settings</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button id="bigBoost" class="boost-btn">🚀 BOOST NOW</button>
+      </div>
+    </aside>
+
+    <main class="content">
+      <!-- Dashboard -->
+      <section class="tab active" id="dashboard">
+        <h1>Dashboard</h1>
+        <p class="subtitle">System overview and one-click optimization.</p>
+        <div class="cards" id="sysCards">
+          <div class="card placeholder">Loading system info…</div>
+        </div>
+        <div class="boost-result" id="boostResult" hidden></div>
+      </section>
+
+      <!-- Monitor -->
+      <section class="tab" id="monitor">
+        <h1>Live Monitor</h1>
+        <p class="subtitle">Real-time CPU, RAM and GPU usage while you play.</p>
+        <div class="row-actions">
+          <button class="action" id="btnMonStart">Start Monitoring</button>
+          <button class="action ghost" id="btnMonStop">Stop</button>
+        </div>
+        <div class="gauges">
+          <div class="gauge">
+            <div class="ring" id="ringCpu"><span id="cpuVal">—</span></div>
+            <div class="gauge-label">CPU</div>
+          </div>
+          <div class="gauge">
+            <div class="ring" id="ringGpu"><span id="gpuVal">—</span></div>
+            <div class="gauge-label">GPU</div>
+          </div>
+          <div class="gauge">
+            <div class="ring" id="ringRam"><span id="ramVal">—</span></div>
+            <div class="gauge-label">RAM</div>
+          </div>
+        </div>
+        <div class="result-line" id="monStatus">Idle. Click “Start Monitoring”.</div>
+      </section>
+
+      <!-- Optimize -->
+      <section class="tab" id="optimize">
+        <h1>Optimize</h1>
+        <p class="subtitle">Free up resources before you play.</p>
+        <div class="row-actions">
+          <button class="action" id="btnPower">High Performance Power</button>
+          <button class="action ghost" id="btnRestorePower">Restore Defaults (Balanced)</button>
+          <button class="action" id="btnTemp">Clear Temp Files</button>
+          <button class="action" id="btnCloseAll">Close Background Apps</button>
+          <button class="action ghost" id="btnRefreshProcs">Refresh List</button>
+        </div>
+        <div class="result-line" id="optimizeStatus"></div>
+        <table class="data-table" id="procTable">
+          <thead>
+            <tr><th>Background App</th><th>Instances</th><th>RAM (MB)</th><th></th></tr>
+          </thead>
+          <tbody><tr><td colspan="4" class="muted">Click “Refresh List”…</td></tr></tbody>
+        </table>
+      </section>
+
+      <!-- Drivers -->
+      <section class="tab" id="drivers">
+        <h1>Drivers</h1>
+        <p class="subtitle">
+          Detect GPU drivers and update safely via Windows Update.
+        </p>
+        <div class="row-actions">
+          <button class="action" id="btnAnalyzeDrivers">Analyze Drivers</button>
+          <button class="action" id="btnSearchDrivers">Search Windows Update</button>
+          <button class="action warn" id="btnInstallDrivers">Install Updates (Admin)</button>
+        </div>
+        <div class="notice">
+          🔒 Driver updates are downloaded from Microsoft’s signed Windows Update
+          servers, not random third-party files. Installing requires running this
+          app as Administrator.
+        </div>
+        <div class="result-line" id="driverStatus"></div>
+        <div id="driverList" class="card-list"></div>
+        <div id="driverUpdates" class="card-list"></div>
+      </section>
+
+      <!-- Games -->
+      <section class="tab" id="games">
+        <h1>Games</h1>
+        <p class="subtitle">Detected games and best-settings recommendations.</p>
+        <div class="row-actions">
+          <button class="action" id="btnDetectGames">Scan for Games</button>
+        </div>
+        <div class="result-line" id="gameStatus"></div>
+        <div id="gameList" class="card-list"></div>
+      </section>
+
+      <!-- Settings -->
+      <section class="tab" id="settings">
+        <h1>Settings</h1>
+        <p class="subtitle">Startup behavior and tray options.</p>
+        <div class="glass">
+          <label class="toggle-row">
+            <span>
+              <span class="toggle-title">Launch on Windows startup</span>
+              <span class="toggle-sub">Start minimized to the system tray when you sign in.</span>
+            </span>
+            <input type="checkbox" id="startupToggle" class="switch" />
+          </label>
+        </div>
+        <div class="glass">
+          <div class="toggle-title">Close behavior</div>
+          <div class="toggle-sub">
+            Closing the window keeps Game Booster running in the system tray.
+            Right-click the tray icon for quick Boost actions, or choose
+            <b>Quit</b> there to exit completely.
+          </div>
+        </div>
+        <div class="glass">
+          <div class="toggle-row">
+            <span>
+              <span class="toggle-title">Updates</span>
+              <span class="toggle-sub" id="updateInfo">Version —</span>
+            </span>
+            <span class="row-actions" style="margin:0;">
+              <button class="action" id="btnCheckUpdate">Check for Updates</button>
+              <button class="action" id="btnDownloadUpdate" hidden>Download</button>
+              <button class="action warn" id="btnInstallUpdate" hidden>Restart &amp; Install</button>
+            </span>
+          </div>
+          <div class="result-line" id="updateStatus"></div>
+        </div>
+        <div class="result-line" id="settingsStatus"></div>
+      </section>
+    </main>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>

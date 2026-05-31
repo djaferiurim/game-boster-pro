@@ -1,0 +1,10 @@
+node_modules/
+dist/
+out/
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+
+# Generated at build time (npm run icon)
+assets/icon.png
