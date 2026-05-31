@@ -54,8 +54,8 @@
     "publish": [
       {
         "provider": "github",
-        "owner": "YOUR_GITHUB_USERNAME",
-        "repo": "game-booster"
+        "owner": "djaferiurim",
+        "repo": "game-boster-pro"
       }
     ]
   }
